@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap');
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      width: 320px;
+      background: #0a0a14;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      padding: 0;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0d1b2a, #111126);
+      padding: 20px;
+      border-bottom: 1px solid rgba(99,220,190,0.15);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(99,220,190,0.1);
+      border: 1px solid rgba(99,220,190,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      color: rgba(99,220,190,0.6);
+      letter-spacing: 0.8px;
+      font-weight: 500;
+    }
+
+    .body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(99,220,190,0.7);
+      font-family: 'Syne', sans-serif;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: rgba(255,255,255,0.9);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: rgba(99,220,190,0.4);
+    }
+
+    input::placeholder {
+      color: rgba(255,255,255,0.2);
+    }
+
+    button.primary {
+      width: 100%;
+      padding: 11px;
+      background: linear-gradient(135deg, #63dcbe, #4f8ef5);
+      border: none;
+      border-radius: 10px;
+      color: #0a0a14;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+    }
+
+    button.primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(99,220,190,0.25);
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.5;
+    }
+
+    .hint a {
+      color: rgba(99,220,190,0.7);
+      text-decoration: none;
+    }
+
+    .hint a:hover {
+      color: #63dcbe;
+    }
+
+    .status {
+      padding: 10px 14px;
+      background: rgba(99,220,190,0.06);
+      border: 1px solid rgba(99,220,190,0.15);
+      border-radius: 10px;
+      font-size: 13px;
+      color: rgba(99,220,190,0.8);
+      display: none;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .tips {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .tip-item {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      padding: 4px 0;
+      line-height: 1.5;
+    }
+
+    .tip-keyword {
+      color: #63dcbe;
+      font-weight: 500;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🐊</div>
+    <div>
+      <div class="title">Crocy</div>
+      <div class="subtitle">AI BROWSER AGENT</div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div>
+      <div class="section-label">OpenAI API Key</div>
+      <input type="password" id="api-key" placeholder="sk-...">
+    </div>
+
+    <div>
+      <div class="section-label">Your Name</div>
+      <input type="text" id="user-name" placeholder="e.g. Sanika">
+    </div>
+
+    <button class="primary" id="save-btn">Save & Activate Crocy</button>
+
+    <div class="status" id="status">✅ Settings saved! Crocy is ready.</div>
+
+    <div class="hint">
+      🔑 Get your API key at <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a><br>
+      🔒 Stored securely in your local browser only.
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <div class="section-label">Try Saying to Crocy</div>
+      <div class="tips">
+        <div class="tip-item"><span class="tip-keyword">"Search news today"</span> — finds today's news</div>
+        <div class="tip-item"><span class="tip-keyword">"How many invoices?"</span> — reads page data</div>
+        <div class="tip-item"><span class="tip-keyword">"Click the Orders tab"</span> — navigates for you</div>
+        <div class="tip-item"><span class="tip-keyword">"Open PO 12014291"</span> — finds & opens records</div>
+        <div class="tip-item"><span class="tip-keyword">"Summarize this page"</span> — AI summary</div>
+        <div class="tip-item"><span class="tip-keyword">"Go to google.com"</span> — browser navigation</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

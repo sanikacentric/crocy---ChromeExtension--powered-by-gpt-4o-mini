@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      min-height: 280px;
+      background: #0f0f13;
+      color: white;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+    }
+    .header {
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(0,201,167,0.15), rgba(132,94,194,0.15));
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    .logo { font-size: 40px; margin-bottom: 6px; }
+    h1 { font-size: 20px; font-weight: 700; color: white; }
+    .tagline { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 3px; }
+    
+    .section {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .input-row { display: flex; gap: 8px; }
+    input {
+      flex: 1;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      color: white;
+      font-size: 12px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    input:focus { border-color: #00C9A7; }
+    input::placeholder { color: rgba(255,255,255,0.25); }
+    
+    button {
+      background: linear-gradient(135deg, #00C9A7, #845EC2);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.85; }
+    
+    .status {
+      padding: 12px 20px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+    }
+    .status.success { color: #00C9A7; }
+    .status.error { color: #ff6b6b; }
+    
+    .instructions {
+      padding: 16px 20px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+    }
+    .instructions strong { color: rgba(255,255,255,0.7); }
+    .instructions .cmd {
+      background: rgba(0,201,167,0.1);
+      border: 1px solid rgba(0,201,167,0.2);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-family: monospace;
+      color: #00C9A7;
+      font-size: 11px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0,201,167,0.12);
+      border: 1px solid rgba(0,201,167,0.2);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: #00C9A7;
+    }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #00C9A7;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100%{opacity:1} 50%{opacity:0.4}
+    }
+    .key-status {
+      margin-top: 8px;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🐊</div>
+    <h1>Crocy</h1>
+    <div class="tagline">Your AI Browser Agent</div>
+    <div style="margin-top:10px">
+      <span class="pill"><span class="dot"></span> Active on all pages</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <label>🔑 OpenAI API Key</label>
+    <div class="input-row">
+      <input type="password" id="api-key" placeholder="sk-..." />
+      <button id="save-key">Save</button>
+    </div>
+    <div id="key-status" class="key-status"></div>
+  </div>
+
+  <div class="section">
+    <label>👤 Your Name</label>
+    <div class="input-row">
+      <input type="text" id="user-name" placeholder="e.g. Sanika" />
+      <button id="save-name">Save</button>
+    </div>
+    <div id="name-status" class="key-status"></div>
+  </div>
+
+  <div class="instructions">
+    <strong>How to use Crocy:</strong><br>
+    Click the 🐊 bubble on any page, then type commands like:<br><br>
+    <span class="cmd">Crocy, show me today's news</span><br><br>
+    <span class="cmd">How many new invoices?</span><br><br>
+    <span class="cmd">Go to the Orders tab</span><br><br>
+    <span class="cmd">Find PO number 12014291</span><br><br>
+    <span class="cmd">Summarize this page for me</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

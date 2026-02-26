@@ -1,0 +1,639 @@
+/* Crocy Chat Widget Styles */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+#crocy-root {
+  all: initial;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  font-family: 'DM Sans', sans-serif;
+}
+
+#crocy-root * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Floating Trigger Button */
+#crocy-fab {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1a3e 50%, #0d1b2a 100%);
+  border: 2px solid rgba(99, 220, 190, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(99, 220, 190, 0.25), 0 2px 8px rgba(0,0,0,0.4);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+#crocy-fab::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #63dcbe, #4f8ef5, #b66dff, #63dcbe);
+  z-index: -1;
+  animation: crocy-spin 3s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#crocy-fab:hover::before {
+  opacity: 1;
+}
+
+#crocy-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 40px rgba(99, 220, 190, 0.4), 0 4px 12px rgba(0,0,0,0.5);
+}
+
+#crocy-fab svg {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 0 6px rgba(99, 220, 190, 0.6));
+}
+
+@keyframes crocy-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Pulse ring when idle */
+#crocy-fab .crocy-pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(99, 220, 190, 0.15);
+  animation: crocy-pulse 2s ease-out infinite;
+}
+
+@keyframes crocy-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Chat Window */
+#crocy-chat {
+  position: absolute;
+  bottom: 72px;
+  right: 0;
+  width: 400px;
+  height: 580px;
+  background: #0a0a14;
+  border: 1px solid rgba(99, 220, 190, 0.2);
+  border-radius: 20px;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(99, 220, 190, 0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+  animation: crocy-slideup 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#crocy-chat.crocy-open {
+  display: flex;
+}
+
+@keyframes crocy-slideup {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Header */
+#crocy-header {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #0d1b2a 0%, #111126 100%);
+  border-bottom: 1px solid rgba(99, 220, 190, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+#crocy-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#crocy-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #63dcbe22, #4f8ef522);
+  border: 1px solid rgba(99, 220, 190, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#crocy-logo svg {
+  width: 20px;
+  height: 20px;
+}
+
+#crocy-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+#crocy-subtitle {
+  font-size: 11px;
+  color: rgba(99, 220, 190, 0.7);
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+#crocy-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crocy-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.crocy-icon-btn:hover {
+  background: rgba(99, 220, 190, 0.1);
+  border-color: rgba(99, 220, 190, 0.3);
+  color: #63dcbe;
+}
+
+/* Context bar */
+#crocy-context-bar {
+  padding: 8px 16px;
+  background: rgba(79, 142, 245, 0.06);
+  border-bottom: 1px solid rgba(79, 142, 245, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+#crocy-context-bar .crocy-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #63dcbe;
+  flex-shrink: 0;
+  animation: crocy-blink 2s ease-in-out infinite;
+}
+
+@keyframes crocy-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+#crocy-context-url {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'DM Mono', monospace;
+}
+
+/* Messages area */
+#crocy-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 220, 190, 0.2) transparent;
+}
+
+#crocy-messages::-webkit-scrollbar {
+  width: 4px;
+}
+#crocy-messages::-webkit-scrollbar-thumb {
+  background: rgba(99, 220, 190, 0.2);
+  border-radius: 2px;
+}
+
+/* Message bubbles */
+.crocy-msg {
+  display: flex;
+  gap: 8px;
+  animation: crocy-msg-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes crocy-msg-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.crocy-msg-user {
+  flex-direction: row-reverse;
+}
+
+.crocy-msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+}
+
+.crocy-avatar-ai {
+  background: linear-gradient(135deg, #63dcbe22, #4f8ef522);
+  border: 1px solid rgba(99, 220, 190, 0.3);
+  color: #63dcbe;
+  font-size: 11px;
+}
+
+.crocy-avatar-user {
+  background: linear-gradient(135deg, #4f8ef522, #b66dff22);
+  border: 1px solid rgba(79, 142, 245, 0.3);
+  color: #4f8ef5;
+}
+
+.crocy-bubble {
+  max-width: calc(100% - 40px);
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.9);
+}
+
+.crocy-bubble-ai {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-top-left-radius: 4px;
+}
+
+.crocy-bubble-user {
+  background: linear-gradient(135deg, rgba(79,142,245,0.15), rgba(182,109,255,0.1));
+  border: 1px solid rgba(79,142,245,0.2);
+  border-top-right-radius: 4px;
+}
+
+/* Rich content cards */
+.crocy-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(99, 220, 190, 0.15);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.crocy-card-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: #63dcbe;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.crocy-news-item {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  cursor: pointer;
+  transition: background 0.2s;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.crocy-news-item:last-child {
+  border-bottom: none;
+}
+
+.crocy-news-item:hover {
+  background: rgba(99, 220, 190, 0.05);
+}
+
+.crocy-news-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.4;
+}
+
+.crocy-news-source {
+  font-size: 11px;
+  color: rgba(99, 220, 190, 0.6);
+  margin-top: 3px;
+}
+
+.crocy-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px;
+}
+
+.crocy-stat-row:last-child { border-bottom: none; }
+
+.crocy-stat-label {
+  color: rgba(255,255,255,0.4);
+  font-size: 12px;
+}
+
+.crocy-stat-value {
+  color: #63dcbe;
+  font-weight: 600;
+  font-family: 'Syne', sans-serif;
+}
+
+/* Typing indicator */
+.crocy-typing {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.crocy-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #63dcbe;
+  opacity: 0.4;
+  animation: crocy-typing 1.2s ease-in-out infinite;
+}
+
+.crocy-typing span:nth-child(2) { animation-delay: 0.2s; }
+.crocy-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes crocy-typing {
+  0%, 100% { opacity: 0.4; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-4px); }
+}
+
+/* Input area */
+#crocy-input-area {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+#crocy-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: rgba(255,255,255,0.9);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  resize: none;
+  outline: none;
+  max-height: 100px;
+  line-height: 1.5;
+  transition: border-color 0.2s;
+}
+
+#crocy-input::placeholder {
+  color: rgba(255,255,255,0.25);
+}
+
+#crocy-input:focus {
+  border-color: rgba(99, 220, 190, 0.4);
+  background: rgba(255,255,255,0.07);
+}
+
+#crocy-send {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #63dcbe, #4f8ef5);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(99, 220, 190, 0.3);
+}
+
+#crocy-send:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(99, 220, 190, 0.4);
+}
+
+#crocy-send:active {
+  transform: scale(0.97);
+}
+
+#crocy-send svg {
+  width: 18px;
+  height: 18px;
+  color: #0a0a14;
+}
+
+/* Settings panel */
+#crocy-settings {
+  position: absolute;
+  inset: 0;
+  background: #0a0a14;
+  border-radius: 20px;
+  display: none;
+  flex-direction: column;
+  z-index: 10;
+}
+
+#crocy-settings.crocy-open {
+  display: flex;
+}
+
+#crocy-settings-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#crocy-settings-body {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.crocy-field-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgba(99, 220, 190, 0.7);
+  margin-bottom: 6px;
+  font-family: 'Syne', sans-serif;
+}
+
+.crocy-input-field {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: rgba(255,255,255,0.9);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.crocy-input-field:focus {
+  border-color: rgba(99, 220, 190, 0.4);
+}
+
+.crocy-btn-primary {
+  padding: 11px 20px;
+  background: linear-gradient(135deg, #63dcbe, #4f8ef5);
+  border: none;
+  border-radius: 10px;
+  color: #0a0a14;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.crocy-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(99, 220, 190, 0.3);
+}
+
+.crocy-hint {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.5;
+}
+
+/* Onboarding screen */
+#crocy-onboarding {
+  position: absolute;
+  inset: 0;
+  background: #0a0a14;
+  border-radius: 20px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 28px;
+  text-align: center;
+  z-index: 20;
+}
+
+#crocy-onboarding.crocy-open {
+  display: flex;
+}
+
+.crocy-onboard-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #63dcbe22, #4f8ef522);
+  border: 2px solid rgba(99, 220, 190, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.crocy-onboard-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.crocy-onboard-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.crocy-name-input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 2px solid rgba(99, 220, 190, 0.3);
+  border-radius: 14px;
+  padding: 14px 18px;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  outline: none;
+  text-align: center;
+  margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+
+.crocy-name-input:focus {
+  border-color: rgba(99, 220, 190, 0.7);
+  background: rgba(255,255,255,0.08);
+}
+
+.crocy-name-input::placeholder {
+  color: rgba(255,255,255,0.2);
+}
+
+/* Notification toast */
+.crocy-toast {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(99, 220, 190, 0.15);
+  border: 1px solid rgba(99, 220, 190, 0.3);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: #63dcbe;
+  font-weight: 500;
+  white-space: nowrap;
+  z-index: 100;
+  animation: crocy-toast-in 0.3s ease;
+}
+
+@keyframes crocy-toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
